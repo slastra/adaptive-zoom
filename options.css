@@ -1,0 +1,89 @@
+/* Supplemental styles for Adaptive Zoom options page */
+
+/* Section Headers */
+.panel-section-header {
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--in-content-border-color, #d7d7db);
+}
+
+.panel-section-header:not(:first-child) {
+  margin-top: 40px;
+}
+
+.text-section-header {
+  font-size: 1.3em;
+  font-weight: 600;
+  margin: 0;
+}
+
+/* Form Elements */
+.panel-section-formElements {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.panel-formElements-item {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: start;
+  gap: 16px;
+}
+
+.panel-formElements-item label {
+  font-weight: 500;
+  padding-top: 6px;
+  text-align: left;
+}
+
+.panel-formElements-item input[type="text"] {
+  width: 70px;
+}
+
+/* Checkbox items */
+.panel-formElements-item.browser-style {
+  grid-template-columns: 1fr auto;
+}
+
+.panel-formElements-item.browser-style label {
+  font-weight: 500;
+}
+
+/* Separator */
+.panel-section-separator {
+  height: 1px;
+  background-color: var(--in-content-border-color, #d7d7db);
+  margin: 32px 0;
+}
+
+/* Buttons */
+.button-container {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 32px;
+  padding-top: 24px;
+  padding-right: 16px;
+  padding-bottom: 16px;
+  border-top: 1px solid var(--in-content-border-color, #d7d7db);
+}
+
+/* Description text */
+.description {
+  font-size: 0.85em;
+  font-weight: 400;
+  color: var(--text-color-deemphasized, #737373);
+  margin-top: 2px;
+  display: block;
+}
+
+/* Status Message */
+#status {
+  margin-top: 20px;
+  padding: 12px 16px;
+  border-radius: 4px;
+  text-align: center;
+  font-weight: 500;
+}

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>Adaptive Zoom - Settings</title>
+  <link rel="stylesheet" href="chrome://global/skin/in-content/common.css">
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="panel-section-header">
+    <div class="text-section-header">Zoom Range</div>
+  </div>
+
+  <div class="panel-section panel-section-formElements">
+    <div class="panel-formElements-item">
+      <label for="minWidth">Minimum Width (px)
+        <div class="description">Window width for minimum zoom level</div>
+      </label>
+      <input type="text" id="minWidth" value="1000">
+    </div>
+
+    <div class="panel-formElements-item">
+      <label for="maxWidth">Maximum Width (px)
+        <div class="description">Window width for maximum zoom level</div>
+      </label>
+      <input type="text" id="maxWidth" value="4000">
+    </div>
+
+    <div class="panel-formElements-item">
+      <label for="minZoom">Minimum Zoom (%)
+        <div class="description">Zoom level at minimum width</div>
+      </label>
+      <input type="text" id="minZoom" value="100">
+    </div>
+
+    <div class="panel-formElements-item">
+      <label for="maxZoom">Maximum Zoom (%)
+        <div class="description">Zoom level at maximum width</div>
+      </label>
+      <input type="text" id="maxZoom" value="200">
+    </div>
+  </div>
+
+  <div class="panel-section-header">
+    <div class="text-section-header">Animation</div>
+  </div>
+
+  <div class="panel-section panel-section-formElements">
+    <div class="panel-formElements-item">
+      <label for="enableAnimation">Enable smooth animations</label>
+      <input type="checkbox" id="enableAnimation" checked>
+    </div>
+
+    <div class="panel-formElements-item">
+      <label for="animationStep">Animation Step (%)
+        <div class="description">How much to change zoom per frame</div>
+      </label>
+      <input type="text" id="animationStep" value="2">
+    </div>
+
+    <div class="panel-formElements-item">
+      <label for="animationInterval">Animation Interval (ms)
+        <div class="description">Time between animation frames</div>
+      </label>
+      <input type="text" id="animationInterval" value="10">
+    </div>
+  </div>
+
+  <div class="panel-section-header">
+    <div class="text-section-header">Performance</div>
+  </div>
+
+  <div class="panel-section panel-section-formElements">
+    <div class="panel-formElements-item">
+      <label for="pollingInterval">Polling Interval (ms)
+        <div class="description">How often to check for window size changes</div>
+      </label>
+      <input type="text" id="pollingInterval" value="100">
+    </div>
+  </div>
+
+  <div class="button-container">
+    <button id="save" class="primary">Save Settings</button>
+    <button id="reset">Reset to Defaults</button>
+  </div>
+
+  <div id="status" style="display: none; padding: 16px; text-align: center;"></div>
+
+  <script src="options.js"></script>
+</body>
+</html>

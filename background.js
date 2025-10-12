@@ -3,27 +3,63 @@
  * Automatically adjusts browser zoom based on window width
  */
 
-/**
- * Calculate zoom level based on window width
- * Linear scale: 1000px = 100%, 4000px = 200%
- * Formula: zoom = 1.0 + ((width - 1000) / 3000)
- *
- * @param {number} width - Window width in pixels
- * @returns {number} Zoom level (1.0 to 2.0)
- */
-function calculateZoom(width) {
-  // Linear interpolation between 1000px (100%) and 4000px (200%)
-  // For every 3000px increase from 1000px, zoom increases by 1.0 (100%)
-  const zoom = 1.0 + ((width - 1000) / 3000);
-  // Clamp between 100% and 200%
-  return Math.min(Math.max(zoom, 1.0), 2.0);
-}
+// Default settings
+const DEFAULT_SETTINGS = {
+  minWidth: 1000,
+  maxWidth: 4000,
+  minZoom: 100,
+  maxZoom: 200,
+  animationStep: 2,
+  animationInterval: 10,
+  enableAnimation: true,
+  pollingInterval: 100
+};
+
+// Current settings
+let settings = { ...DEFAULT_SETTINGS };
 
 // Animation state
 let targetZoom = 1.0;
 let currentZoom = 1.0;
 let animationInterval = null;
 let activeTabId = null;
+let pollingInterval = null;
+
+/**
+ * Load settings from storage
+ */
+async function loadSettings() {
+  try {
+    const result = await browser.storage.sync.get('settings');
+    settings = result.settings || DEFAULT_SETTINGS;
+    console.log('Settings loaded:', settings);
+
+    // Restart polling with new interval if changed
+    if (pollingInterval) {
+      clearInterval(pollingInterval);
+    }
+    startPolling();
+  } catch (error) {
+    console.error('Error loading settings:', error);
+    settings = DEFAULT_SETTINGS;
+  }
+}
+
+/**
+ * Calculate zoom level based on window width using current settings
+ * @param {number} width - Window width in pixels
+ * @returns {number} Zoom level
+ */
+function calculateZoom(width) {
+  const widthRange = settings.maxWidth - settings.minWidth;
+  const zoomRange = (settings.maxZoom - settings.minZoom) / 100;
+
+  // Linear interpolation
+  const zoom = (settings.minZoom / 100) + ((width - settings.minWidth) / widthRange) * zoomRange;
+
+  // Clamp between min and max
+  return Math.min(Math.max(zoom, settings.minZoom / 100), settings.maxZoom / 100);
+}
 
 /**
  * Apply zoom to the current active tab based on window width
@@ -52,7 +88,8 @@ async function applyZoom() {
     currentZoom = await browser.tabs.getZoom(activeTabId);
 
     // Early exit if already at target
-    if (Math.abs(newTargetZoom - currentZoom) < 0.02) {
+    const threshold = settings.animationStep / 100;
+    if (Math.abs(newTargetZoom - currentZoom) < threshold) {
       return;
     }
 
@@ -63,11 +100,20 @@ async function applyZoom() {
       clearInterval(animationInterval);
     }
 
-    // Animate zoom in 2% increments
+    // If animation is disabled, jump directly to target
+    if (!settings.enableAnimation) {
+      await browser.tabs.setZoom(activeTabId, targetZoom);
+      currentZoom = targetZoom;
+      console.log(`Set zoom ${(targetZoom * 100).toFixed(0)}%`);
+      return;
+    }
+
+    // Animate zoom with configurable step and interval
+    const step = settings.animationStep / 100;
     animationInterval = setInterval(async () => {
       const diff = targetZoom - currentZoom;
 
-      if (Math.abs(diff) < 0.02) {
+      if (Math.abs(diff) < step) {
         // Close enough, set to exact target and stop
         currentZoom = targetZoom;
         await browser.tabs.setZoom(activeTabId, targetZoom);
@@ -75,11 +121,11 @@ async function applyZoom() {
         animationInterval = null;
         console.log(`Reached target zoom ${(targetZoom * 100).toFixed(0)}%`);
       } else {
-        // Step by 2% toward target
-        currentZoom += diff > 0 ? 0.02 : -0.02;
+        // Step toward target
+        currentZoom += diff > 0 ? step : -step;
         await browser.tabs.setZoom(activeTabId, currentZoom);
       }
-    }, 10); // Update every 10ms for smooth animation
+    }, settings.animationInterval);
 
   } catch (error) {
     console.error('Error applying zoom:', error);
@@ -101,8 +147,13 @@ async function checkWindowSize() {
   }
 }
 
-// Check for window resize every 100ms and apply immediately
-setInterval(checkWindowSize, 100);
+/**
+ * Start polling for window size changes
+ */
+function startPolling() {
+  pollingInterval = setInterval(checkWindowSize, settings.pollingInterval);
+  console.log(`Polling started with ${settings.pollingInterval}ms interval`);
+}
 
 // Listen for tab activation (switching between tabs)
 browser.tabs.onActivated.addListener(() => {
@@ -116,5 +167,16 @@ browser.tabs.onUpdated.addListener((tabId, changeInfo, tab) => {
   }
 });
 
-// Apply zoom when extension loads
-applyZoom();
+// Listen for settings changes from options page
+browser.runtime.onMessage.addListener((message) => {
+  if (message.action === 'reloadSettings') {
+    console.log('Reloading settings...');
+    loadSettings();
+  }
+});
+
+// Initialize: Load settings and start
+(async () => {
+  await loadSettings();
+  await applyZoom();
+})();
