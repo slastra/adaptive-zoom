@@ -27,7 +27,7 @@
 
   "browser_specific_settings": {
     "gecko": {
-      "id": "adaptive-zoom@example.com",
+      "id": "adaptive-zoom@slastra.github.io",
       "strict_min_version": "58.0"
     }
   }
