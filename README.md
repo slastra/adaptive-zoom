@@ -1,11 +1,8 @@
 # Adaptive Zoom - Firefox Extension
 
-[![Firefox](https://img.shields.io/badge/Firefox-58%2B-orange.svg)](https://www.mozilla.org/firefox/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+> **Firefox 58+ | MIT License**
 
 Automatically adjusts your browser's zoom level based on window width for optimal readability. Smoothly scales from 100% to 200% as you resize, with seamless animated transitions.
-
-![Demo](https://via.placeholder.com/800x400?text=Adaptive+Zoom+Demo)
 
 ## Features
 
