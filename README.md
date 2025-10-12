@@ -6,12 +6,12 @@ Automatically adjusts your browser's zoom level based on window width for optima
 
 ## Features
 
-- 🔄 **Dynamic Zoom Scaling** - Automatically adjusts from 100% (1000px) to 200% (4000px)
-- ✨ **Smooth Animations** - Gradual transitions in 2% increments every 10ms
-- ⚡ **Real-time Response** - Polls window size every 100ms for instant adjustments
-- 🎯 **Tab Persistence** - Maintains zoom when switching tabs or loading pages
-- 🚀 **Optimized Performance** - Efficient caching and early exit logic
-- 🎨 **Zero Configuration** - Works perfectly out of the box
+- **Dynamic Zoom Scaling** - Automatically adjusts from 100% (1000px) to 200% (4000px)
+- **Smooth Animations** - Gradual transitions in 2% increments every 10ms
+- **Real-time Response** - Polls window size every 100ms for instant adjustments
+- **Tab Persistence** - Maintains zoom when switching tabs or loading pages
+- **Optimized Performance** - Efficient caching and early exit logic
+- **Zero Configuration** - Works perfectly out of the box
 
 ## Installation
 
@@ -100,10 +100,10 @@ setInterval(checkWindowSize, 100); // Check every 100ms
 
 ## Browser Compatibility
 
-- ✅ Firefox 58+
-- ✅ Firefox Developer Edition
-- ✅ Firefox Nightly
-- ❌ Chrome/Edge (Firefox-specific APIs)
+- Firefox 58+
+- Firefox Developer Edition
+- Firefox Nightly
+- Not compatible with Chrome/Edge (Firefox-specific APIs)
 
 ## Development
 
@@ -191,16 +191,16 @@ SOFTWARE.
 
 ## Support
 
-- 🐛 [Report a Bug](../../issues/new?labels=bug)
-- 💡 [Request a Feature](../../issues/new?labels=enhancement)
-- 💬 [Ask a Question](../../discussions)
+- [Report a Bug](../../issues/new?labels=bug)
+- [Request a Feature](../../issues/new?labels=enhancement)
+- [Ask a Question](../../discussions)
 
 ## Acknowledgments
 
-- Built with ❤️ using Firefox WebExtension APIs
+- Built using Firefox WebExtension APIs
 - Inspired by the need for better readability across different screen sizes
 - Thanks to the Mozilla Add-ons community for their excellent documentation
 
 ---
 
-**Made with Firefox in mind** 🦊
+Made with Firefox in mind
