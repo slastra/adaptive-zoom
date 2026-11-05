@@ -3,8 +3,8 @@
   "name": "Adaptive Zoom",
   "version": "1.1.0",
   "description": "Automatically adjusts zoom based on window width for optimal readability",
-  "author": "Your Name",
-  "homepage_url": "https://github.com/yourusername/adaptive-zoom",
+  "author": "Shaun Lastra",
+  "homepage_url": "https://github.com/slastra/adaptive-zoom",
 
   "icons": {
     "48": "adaptive-zoom-48.png",

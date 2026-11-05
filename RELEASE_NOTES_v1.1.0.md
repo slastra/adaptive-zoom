@@ -49,4 +49,4 @@ Found a bug or have a feature request? Please open an issue on our GitHub reposi
 
 ---
 
-**Full Changelog**: https://github.com/yourusername/adaptive-zoom/compare/v1.0.0...v1.1.0
+**Full Changelog**: https://github.com/slastra/adaptive-zoom/compare/v1.0.0...v1.1.0
