@@ -86,8 +86,6 @@ async function saveSettings() {
 
     // Notify background script to reload settings
     await browser.runtime.sendMessage({ action: 'reloadSettings' });
-
-    showStatus('Settings saved successfully!', 'success');
   } catch (error) {
     console.error('Error saving settings:', error);
     showStatus('Error saving settings', 'error');
@@ -104,8 +102,6 @@ async function resetSettings() {
 
     // Notify background script to reload settings
     await browser.runtime.sendMessage({ action: 'reloadSettings' });
-
-    showStatus('Settings reset to defaults', 'success');
   } catch (error) {
     console.error('Error resetting settings:', error);
     showStatus('Error resetting settings', 'error');
